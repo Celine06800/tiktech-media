@@ -49,9 +49,9 @@ def page(v):
         lignes.append('    <div class="fictif" data-in="12.2">Exemple fictif</div>')
     f_texte = f'\n  <div class="texte" style="margin-top:30px" data-in="20.8">{fr(d["f_texte"])}</div>' if d.get("f_texte") else ""
     v2cls = "titre c"
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../outils/tiktech.css"><style>.etape,.titre,.moyen,.texte{{text-wrap:balance}}</style></head>
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../outils/seeclick.css"><style>.etape,.titre,.moyen,.texte{{text-wrap:balance}}</style></head>
 <body><div class="reel"><div class="grille"></div>{NOEL if noel else ""}
-<div class="marque"><i></i>TikTech IA</div>
+<div class="marque"><img src="../outils/seeclick.svg" alt="SEECLICK" style="height:46px"></div>
 
 <!-- 1. Accroche -->
 <div class="scene" data-in="-1" data-dur="0.01" data-out="3.9" data-anim="fade">

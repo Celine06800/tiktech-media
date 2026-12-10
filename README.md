@@ -1,4 +1,6 @@
-# TikTech IA · vidéos TikTok
+# SEECLICK · vidéos TikTok (ex-TikTech IA)
+
+> **Depuis le 10/12/2026**, le compte TikTok TikTech devient le compte **SEECLICK** (décision de Céline) : charte noir #0B0D10, blanc, orange #FF6600 (`outils/seeclick.css`), logo SEECLICK en haut de chaque vidéo, programmation dans l'espace Metricool **Seeclick** (brandId 8053428). Les vidéos du 10 au 31/12 ont été refaites dans cette charte. `outils/tiktech.css` ne sert plus qu'aux archives.
 
 Compte TikTok **@tiktech.info.ia** (« TikTech · L'IA concrète »), média édité par **SEECLICK**.
 Ce dépôt héberge les vidéos (avec musique depuis le 23/11/2026) et leurs sources. Lien de la bio : https://www.seeclick.fr/liens
@@ -60,7 +62,7 @@ node outils/apercu.mjs sources/<fichier>.html /tmp/apercu 0 3 7 15 19 22.4   # i
 node outils/render.mjs sources/<fichier>.html 23.2 media/<fichier>.mp4        # MP4 30 i/s avec musique (--musique epique|lounge|dance, --muet)
 ```
 
-Gabarit : copier une page de `sources/` (`outils/tiktech.css` pour la charte nuit #070B14 / cyan #22D3EE,
+Gabarit : copier une page de `sources/` récente (`outils/seeclick.css` pour la charte noir #0B0D10 / orange #FF6600,
 `outils/base.js` pour les animations : `data-in`, `data-out`, `data-anim` = fade, blur, drop, up, left, scale,
 words, type, wipe ; `data-shake`, `data-shine`).
 

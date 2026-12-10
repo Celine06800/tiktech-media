@@ -1,10 +1,10 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../outils/tiktech.css"><style>.etape,.titre,.moyen,.texte{text-wrap:balance}</style></head>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../outils/seeclick.css"><style>.etape,.titre,.moyen,.texte{text-wrap:balance}</style></head>
 <body><div class="reel"><div class="grille"></div><canvas id="noel" width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none;z-index:0"></canvas>
 <script>(function(){const c=document.getElementById('noel'),x=c.getContext('2d');let s=7;const r=()=>((s=(s*16807)%2147483647)/2147483647);
 const f=[...Array(46)].map(()=>({x:r()*1080,y:r()*1920,v:25+r()*45,R:1.5+r()*3,o:r()*6}));
 window.__noel=function(t){x.clearRect(0,0,1080,1920);const g=x.createRadialGradient(540,-60,0,540,-60,900);g.addColorStop(0,'rgba(255,214,140,.10)');g.addColorStop(1,'rgba(255,214,140,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
 for(const p of f){const y=(p.y+p.v*t)%1960-20,xx=p.x+Math.sin(t*.8+p.o)*14;x.globalAlpha=.35+.25*Math.sin(t*2+p.o);x.fillStyle='#fff';x.beginPath();x.arc(xx,y,p.R,0,7);x.fill();}x.globalAlpha=1;};})();</script>
-<div class="marque"><i></i>TikTech IA</div>
+<div class="marque"><img src="../outils/seeclick.svg" alt="SEECLICK" style="height:46px"></div>
 
 <!-- 1. Accroche -->
 <div class="scene" data-in="-1" data-dur="0.01" data-out="3.9" data-anim="fade">
