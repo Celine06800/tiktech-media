@@ -45,6 +45,8 @@ personnes qui veulent le devenir (Qualiopi) ; Neotech (NeoDesk, NeoVoice…) = a
 
 ## Règles
 
+- **Aucune vidéo à personnages générés par IA** (décision de Céline du 26/12/2026 : incohérences visuelles, « 3 bras… »).
+  Ni personnage, ni main, ni scène générés par IA (Canva ou autre) : du texte animé et des écrans d'outil seulement.
 - Tutoiement. Aucun gain chiffré ni durée promis : un exemple n'est jamais une promesse.
 - Tips : gestes avec « ton IA » (ChatGPT, Claude, Mistral, Gemini… n'importe laquelle), sans mettre en avant un
   outil concurrent des outils SEECLICK.
