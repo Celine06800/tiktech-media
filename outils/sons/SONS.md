@@ -30,3 +30,4 @@ Morceaux choisis par Céline sur **Pixabay** le 23/11/2026 (licence Pixabay : ut
 | dance | `dance-jonasblakewood-dance-pop-dance-pop-music-3.mp3` | jonasblakewood-dance-pop-dance-pop-music | 573476 | 106.7 s |
 | dance | `dance-the_mountain-trap-dance-1.mp3` | the_mountain-trap-dance | 593079 | 9.5 s |
 | dance | `dance-the_mountain-trap-dance-2.mp3` | the_mountain-trap-dance | 593079 | 47.9 s |
+| dance | `dance-jonasblakewood-dance-pop-dance-pop-music-long.mp3` | extraits 2 et 3 du même morceau, qui se suivent, raccordés (45 s) | 573476 | 79.5 s |

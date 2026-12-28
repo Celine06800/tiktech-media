@@ -5,7 +5,7 @@ from contenus import VIDEOS, FIN_DESC
 
 R = pathlib.Path(__file__).resolve().parents[2]
 NB, FIN = "\u00a0", "\u202f"
-DUREE = 27.6
+DUREE = 41
 
 def fr(s):
     """Typographie française dans le texte (hors balises)."""
@@ -40,76 +40,75 @@ def corps(v, s, t):
     """Contenu d'une carte : une demande (mots un par un) ou des lignes."""
     if f"{s}_prompt" in v:
         return f'    <div class="prompt" data-in="{t}" data-anim="words" data-dur="1.6">{fr(v[s + "_prompt"])}</div>'
-    return "\n".join(f'    <p data-in="{t+.45*i:.2f}" data-anim="left">{fr(x)}</p>' for i, x in enumerate(v[f"{s}_lignes"]))
+    return "\n".join(f'    <p data-in="{t+.8*i:.2f}" data-anim="left">{fr(x)}</p>' for i, x in enumerate(v[f"{s}_lignes"]))
 
 def page(v):
-    a_corps, b_corps = corps(v, "a", 4.6), corps(v, "b", 9.7)
+    a_corps, b_corps = corps(v, "a", 5.7), corps(v, "b", 14.2)
     lignes = []
     for i, (nom, det, a, ca, b, cb) in enumerate(v["lignes"]):
         if a == b:
             etat = f'<span class="tag {ca}">{fr(a)}</span>'
         else:
-            t = 19.6 + .35 * i
+            t = 29.6 + .5 * i
             etat = (f'<span class="tag {ca}" data-in="-1" data-dur=".01" data-anim="fade" data-out="{t-.5:.2f}">{fr(a)}</span>'
                     f'<span class="tag {cb}" data-in="{t:.2f}" data-anim="scale" data-dur=".4">{fr(b)}</span>')
         lignes.append(f'      <div class="ligne"><div>{fr(nom)}<small>{fr(det)}</small></div><div class="etat">{etat}</div></div>')
     lignes = "\n".join(lignes)
     return TETE + f"""
 <!-- 1. Accroche -->
-<div class="scene" data-in="-1" data-dur="0.01" data-out="3.4" data-anim="fade">
+<div class="scene" data-in="-1" data-dur="0.01" data-out="4.6" data-anim="fade">
   <div class="sur">{fr(v["sur"])}</div>
   <div class="titre" style="font-size:{v["titre_px"]}px">{fr(v["titre"])}</div>
   <div class="texte" style="margin-top:50px">{fr(v["hook2"])}</div>
 </div>
 <!-- 2. L'astuce : la demande -->
-<div class="scene" data-in="3.9" data-out="8.6" data-anim="fade">
-  <div class="moyen" data-in="3.9" data-anim="blur">{fr(v["a_titre"])}</div>
-  <div class="carte on rep" data-in="4.3" data-anim="scale">
+<div class="scene" data-in="5.1" data-out="13" data-anim="fade">
+  <div class="moyen" data-in="5.1" data-anim="blur">{fr(v["a_titre"])}</div>
+  <div class="carte on rep" data-in="5.4" data-anim="scale">
     <div class="lab">{fr(v["a_lab"])}</div>
 {a_corps}
   </div>
-  <div class="note" data-in="6.4">{fr(v["a_note"])}</div>
+  <div class="note" data-in="8.4">{fr(v["a_note"])}</div>
 </div>
 <!-- 3. L'astuce : le résultat -->
-<div class="scene" data-in="9.1" data-out="13.4" data-anim="fade">
-  <div class="moyen" data-in="9.1" data-anim="blur">{fr(v["b_titre"])}</div>
-  <div class="carte rep" data-in="9.4" data-anim="scale">
+<div class="scene" data-in="13.5" data-out="21" data-anim="fade">
+  <div class="moyen" data-in="13.5" data-anim="blur">{fr(v["b_titre"])}</div>
+  <div class="carte rep" data-in="13.8" data-anim="scale">
     <div class="lab">{fr(v["b_lab"])}</div>
 {b_corps}
   </div>
-  <div class="note c" data-in="11.6">{fr(v["b_note"])}</div>
+  <div class="note c" data-in="17.2">{fr(v["b_note"])}</div>
 </div>
 <!-- 4. La limite -->
-<div class="scene" data-in="13.9" data-out="16.9" data-anim="blur">
-  <div class="titre" data-in="13.9" data-anim="blur">{fr(v["l1"])}</div>
-  <div class="titre c" style="margin-top:20px" data-in="14.5" data-anim="blur">{fr(v["l2"])}</div>
-  <div class="texte" style="margin-top:44px" data-in="15.1">{fr(v["l_texte"])}</div>
+<div class="scene" data-in="21.5" data-out="26" data-anim="blur">
+  <div class="titre" data-in="21.5" data-anim="blur">{fr(v["l1"])}</div>
+  <div class="titre c" style="margin-top:20px" data-in="22.6" data-anim="blur">{fr(v["l2"])}</div>
 </div>
 <!-- 5. L'outil sur mesure -->
-<div class="scene" data-in="17.4" data-out="23.3" data-anim="fade">
+<div class="scene" data-in="26.5" data-out="35.4" data-anim="fade">
   <div class="sur" style="margin-bottom:22px">Exemple fictif</div>
-  <div class="moyen" data-in="17.4" data-anim="blur">{fr(v["o_titre"])}</div>
-  <div class="carte on app" data-in="17.7" data-anim="scale">
+  <div class="moyen" data-in="26.5" data-anim="blur">{fr(v["o_titre"])}</div>
+  <div class="carte on app" data-in="26.8" data-anim="scale">
     <div class="haut"><i></i>{fr(v["app"])}</div>
     <div class="corps">
 {lignes}
       <div class="zone">
-        <div data-in="20.6" data-out="21.7" data-anim="fade" data-dur=".4"><div class="clic" id="clic">{fr(v["bouton"])}</div></div>
-        <div data-in="22" data-anim="scale" data-dur=".4"><div class="ok"><span class="coche">✓</span>{fr(v["ok"])}</div></div>
+        <div data-in="31.4" data-out="33" data-anim="fade" data-dur=".4"><div class="clic" id="clic">{fr(v["bouton"])}</div></div>
+        <div data-in="33.3" data-anim="scale" data-dur=".4"><div class="ok"><span class="coche">✓</span>{fr(v["ok"])}</div></div>
       </div>
     </div>
   </div>
 </div>
 <!-- 6. Fin -->
-<div class="scene fin" data-in="23.8" data-anim="fade">
-  <div class="titre" data-in="23.8" data-anim="blur">Et toi, <span class="c">quel outil te manque{FIN}?</span></div>
-  <div style="margin-top:60px" data-in="24.4" data-anim="scale"><span class="bouton">Fais ton diagnostic IA</span></div>
-  <div class="texte" style="margin-top:34px" data-in="24.7">Sans engagement<br>Lien en bio</div>
-  <div class="par" style="margin-top:60px" data-in="25">avec <img src="../outils/seeclick.svg" alt="SEECLICK"></div>
+<div class="scene fin" data-in="35.9" data-anim="fade">
+  <div class="titre" data-in="35.9" data-anim="blur">Et toi, <span class="c">quel outil te manque{FIN}?</span></div>
+  <div style="margin-top:60px" data-in="36.6" data-anim="scale"><span class="bouton">Fais ton diagnostic IA</span></div>
+  <div class="texte" style="margin-top:34px" data-in="37.1">Sans engagement<br>Lien en bio</div>
+  <div class="par" style="margin-top:60px" data-in="37.5">avec <img src="../outils/seeclick.svg" alt="SEECLICK"></div>
 </div>
 </div>
 <script src="../outils/base.js"></script>
-<script>window.onRender=function(t){{const c=document.getElementById("clic");const k=Math.max(0,1-Math.abs(t-21.5)/.15);c.style.transform="scale("+(1-.06*k)+")";}};</script></body></html>
+<script>window.onRender=function(t){{const c=document.getElementById("clic");const k=Math.max(0,1-Math.abs(t-32.8)/.15);c.style.transform="scale("+(1-.06*k)+")";}};</script></body></html>
 """
 
 plan = []
@@ -118,6 +117,6 @@ for v in VIDEOS:
     (R / "sources" / f"{nom}.html").write_text(page(v))
     texte = f'{v["desc"]}\n{FIN_DESC}\n\n{v["tags"]}'
     (R / "descriptions" / f'{v["date"]}-serie.md').write_text(texte + "\n")
-    plan.append(dict(date=v["date"], heure="18:30", nom=nom, duree=DUREE, son=v["son"], titre=v["tt"], texte=texte, metier="Dirigeants", outil=v["outil"]))
+    plan.append(dict(date=v["date"], heure="18:30", nom=nom, media=f"{nom}-v2.mp4", duree=DUREE, son=v["son"], titre=v["tt"], texte=texte, metier="Dirigeants", outil=v["outil"]))
 (R / "outils/serie-dirigeants/plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n")
 print(len(plan), "vidéos")
