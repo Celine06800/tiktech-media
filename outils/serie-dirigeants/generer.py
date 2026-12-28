@@ -13,7 +13,7 @@ def fr(s):
     for p in re.split(r"(<[^>]+>)", s):
         if not p.startswith("<"):
             p = re.sub(r" ([?!:;»])", FIN + r"\1", p).replace("« ", "«" + FIN)
-            p = re.sub(r"(\d) (h|relances|tâches|réponses)\b", r"\1" + NB + r"\2", p)
+            p = re.sub(r"(\d) (h|personnes|relances|tâches|réponses)\b", r"\1" + NB + r"\2", p)
             p = re.sub(r"\ble (\d+)\b", "le" + NB + r"\1", p)
         out.append(p)
     return "".join(out)
@@ -36,8 +36,14 @@ TETE = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="
 <div class="marque"><img src="../outils/seeclick.svg" alt="SEECLICK" style="height:46px"></div>
 """
 
+def corps(v, s, t):
+    """Contenu d'une carte : une demande (mots un par un) ou des lignes."""
+    if f"{s}_prompt" in v:
+        return f'    <div class="prompt" data-in="{t}" data-anim="words" data-dur="1.6">{fr(v[s + "_prompt"])}</div>'
+    return "\n".join(f'    <p data-in="{t+.45*i:.2f}" data-anim="left">{fr(x)}</p>' for i, x in enumerate(v[f"{s}_lignes"]))
+
 def page(v):
-    rep = "\n".join(f'    <p data-in="{9.7+.45*i:.2f}" data-anim="left">{fr(x)}</p>' for i, x in enumerate(v["b_lignes"]))
+    a_corps, b_corps = corps(v, "a", 4.6), corps(v, "b", 9.7)
     lignes = []
     for i, (nom, det, a, ca, b, cb) in enumerate(v["lignes"]):
         if a == b:
@@ -58,9 +64,9 @@ def page(v):
 <!-- 2. L'astuce : la demande -->
 <div class="scene" data-in="3.9" data-out="8.6" data-anim="fade">
   <div class="moyen" data-in="3.9" data-anim="blur">{fr(v["a_titre"])}</div>
-  <div class="carte on" data-in="4.3" data-anim="scale">
+  <div class="carte on rep" data-in="4.3" data-anim="scale">
     <div class="lab">{fr(v["a_lab"])}</div>
-    <div class="prompt" data-in="4.6" data-anim="words" data-dur="1.6">{fr(v["a_prompt"])}</div>
+{a_corps}
   </div>
   <div class="note" data-in="6.4">{fr(v["a_note"])}</div>
 </div>
@@ -69,7 +75,7 @@ def page(v):
   <div class="moyen" data-in="9.1" data-anim="blur">{fr(v["b_titre"])}</div>
   <div class="carte rep" data-in="9.4" data-anim="scale">
     <div class="lab">{fr(v["b_lab"])}</div>
-{rep}
+{b_corps}
   </div>
   <div class="note c" data-in="11.6">{fr(v["b_note"])}</div>
 </div>

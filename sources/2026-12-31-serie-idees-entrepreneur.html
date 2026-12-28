@@ -1,0 +1,76 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../outils/seeclick.css"><style>
+.titre,.moyen,.texte{text-wrap:balance}
+.moyen{font-size:76px;margin-bottom:46px}
+.note{font:600 42px/1.35 "Inter";color:#D5D8DD;margin-top:44px;text-wrap:balance}
+.rep p{font:500 44px/1.35 "Inter";padding:12px 0;text-wrap:balance}
+.app{padding:0;overflow:hidden}.app .haut{display:flex;align-items:center;gap:20px;padding:28px 40px;border-bottom:1px solid #2A2E35;font:800 44px "Inter Display"}
+.app .haut i{width:22px;height:22px;border-radius:50%;background:var(--cyan)}
+.app .corps{padding:8px 40px 36px}.app .ligne{justify-content:space-between;padding:22px 0}
+.app small{display:block;font:500 32px/1.3 "Inter";color:var(--gris)}
+.etat{position:relative;flex:none;height:50px;width:300px}.etat .tag{position:absolute;right:0;top:0;font-size:26px;white-space:nowrap}
+.zone{position:relative;height:104px;margin-top:26px}.zone>div{position:absolute;inset:0}
+.clic,.ok{display:flex;align-items:center;justify-content:center;gap:22px;height:100%;border-radius:24px;font:800 42px "Inter Display"}
+.clic{background:var(--cyan);color:var(--nuit)}.ok{border:2px solid var(--cyan)}
+</style></head>
+<body><div class="reel"><div class="grille"></div>
+<div class="marque"><img src="../outils/seeclick.svg" alt="SEECLICK" style="height:46px"></div>
+
+<!-- 1. Accroche -->
+<div class="scene" data-in="-1" data-dur="0.01" data-out="3.4" data-anim="fade">
+  <div class="sur">Idées d'entrepreneur</div>
+  <div class="titre" style="font-size:108px">Idées d'entrepreneur : <span class="c">3 tâches</span> à confier à l'IA</div>
+  <div class="texte" style="margin-top:50px">Les petites, celles qui reviennent tout le temps.</div>
+</div>
+<!-- 2. L'astuce : la demande -->
+<div class="scene" data-in="3.9" data-out="8.6" data-anim="fade">
+  <div class="moyen" data-in="3.9" data-anim="blur">Commence <span class="c">par celles-ci :</span></div>
+  <div class="carte on rep" data-in="4.3" data-anim="scale">
+    <div class="lab">Les 3 tâches</div>
+    <p data-in="4.60" data-anim="left">1. Répondre aux mails courants</p>
+    <p data-in="5.05" data-anim="left">2. Résumer une réunion</p>
+    <p data-in="5.50" data-anim="left">3. Préparer un post</p>
+  </div>
+  <div class="note" data-in="6.4">Tu gardes les décisions.</div>
+</div>
+<!-- 3. L'astuce : le résultat -->
+<div class="scene" data-in="9.1" data-out="13.4" data-anim="fade">
+  <div class="moyen" data-in="9.1" data-anim="blur">Exemple : <span class="c">la réunion.</span></div>
+  <div class="carte rep" data-in="9.4" data-anim="scale">
+    <div class="lab">Ta demande</div>
+    <div class="prompt" data-in="9.7" data-anim="words" data-dur="1.6">« Voici mes notes de réunion. Fais la liste des choses à faire : quoi, qui, pour quand. »</div>
+  </div>
+  <div class="note c" data-in="11.6">Des initiales, pas de noms. Et tu relis.</div>
+</div>
+<!-- 4. La limite -->
+<div class="scene" data-in="13.9" data-out="16.9" data-anim="blur">
+  <div class="titre" data-in="13.9" data-anim="blur">3 tâches.</div>
+  <div class="titre c" style="margin-top:20px" data-in="14.5" data-anim="blur">Et 3 fois du copier‑coller.</div>
+  <div class="texte" style="margin-top:44px" data-in="15.1">À la main, à chaque fois.</div>
+</div>
+<!-- 5. L'outil sur mesure -->
+<div class="scene" data-in="17.4" data-out="23.3" data-anim="fade">
+  <div class="sur" style="margin-bottom:22px">Exemple fictif</div>
+  <div class="moyen" data-in="17.4" data-anim="blur">Un outil sur mesure <span class="c">réunit les 3.</span></div>
+  <div class="carte on app" data-in="17.7" data-anim="scale">
+    <div class="haut"><i></i>À valider</div>
+    <div class="corps">
+      <div class="ligne"><div>Mail client<small>Réponse</small></div><div class="etat"><span class="tag t-imp" data-in="-1" data-dur=".01" data-anim="fade" data-out="19.10">En cours</span><span class="tag t-auto" data-in="19.60" data-anim="scale" data-dur=".4">Prêt</span></div></div>
+      <div class="ligne"><div>Réunion<small>Liste des actions</small></div><div class="etat"><span class="tag t-imp" data-in="-1" data-dur=".01" data-anim="fade" data-out="19.45">En cours</span><span class="tag t-auto" data-in="19.95" data-anim="scale" data-dur=".4">Prêt</span></div></div>
+      <div class="ligne"><div>Post<small>Texte à relire</small></div><div class="etat"><span class="tag t-imp" data-in="-1" data-dur=".01" data-anim="fade" data-out="19.80">En cours</span><span class="tag t-auto" data-in="20.30" data-anim="scale" data-dur=".4">Prêt</span></div></div>
+      <div class="zone">
+        <div data-in="20.6" data-out="21.7" data-anim="fade" data-dur=".4"><div class="clic" id="clic">Relire et valider</div></div>
+        <div data-in="22" data-anim="scale" data-dur=".4"><div class="ok"><span class="coche">✓</span>3 tâches validées</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 6. Fin -->
+<div class="scene fin" data-in="23.8" data-anim="fade">
+  <div class="titre" data-in="23.8" data-anim="blur">Et toi, <span class="c">quel outil te manque ?</span></div>
+  <div style="margin-top:60px" data-in="24.4" data-anim="scale"><span class="bouton">Fais ton diagnostic IA</span></div>
+  <div class="texte" style="margin-top:34px" data-in="24.7">Sans engagement<br>Lien en bio</div>
+  <div class="par" style="margin-top:60px" data-in="25">avec <img src="../outils/seeclick.svg" alt="SEECLICK"></div>
+</div>
+</div>
+<script src="../outils/base.js"></script>
+<script>window.onRender=function(t){const c=document.getElementById("clic");const k=Math.max(0,1-Math.abs(t-21.5)/.15);c.style.transform="scale("+(1-.06*k)+")";};</script></body></html>
