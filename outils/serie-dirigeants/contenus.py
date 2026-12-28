@@ -1,6 +1,6 @@
 # Série « dirigeants » de 18 h 30, du 28 au 31 décembre 2026 (décision de Céline du 28/12/2026).
 # Déroulé : mots recherchés sur TikTok > astuce > limite (on copie-colle encore) > outil sur mesure > diagnostic IA.
-# Correction de Céline (28/12) : peu de texte, 41 s pour laisser le temps de lire, musique festive.
+# Correction de Céline (28/12) : peu de texte, 41 s pour laisser le temps de lire, musique dynamique différente d'un soir à l'autre.
 # Texte animé seulement, aucun personnage. Données fictives, aucun gain promis.
 
 FIN_DESC = "Fais ton diagnostic IA, sans engagement 👉 lien en bio\nExemple fictif."
@@ -22,7 +22,7 @@ dict(date="2026-12-28", nom="serie-chatgpt-dirigeant", son="dance-jonasblakewood
  bouton="Valider les 2 relances", ok="2 relances validées",
  desc="Comment utiliser ChatGPT quand on est dirigeant ? Commence par ce devis resté sans réponse. 📄\nDemande-lui une relance polie et courte, sans le nom du client. Tu relis, tu envoies.\nLa limite : tu copies-colles encore, devis par devis. Un outil sur mesure repère les devis sans réponse et prépare les relances. Toi, tu valides.",
  tags="#chatgpt #dirigeant #entrepreneur #intelligenceartificielle #seeclick", outil="Série : utiliser ChatGPT quand on est dirigeant"),
-dict(date="2026-12-29", nom="serie-chatgpt-ou-claude", son="dance-jonasblakewood-dance-pop-dance-pop-music-long.mp3",
+dict(date="2026-12-29", nom="serie-chatgpt-ou-claude", son="lounge-atlasaudio-upbeat-lounge-2-long.mp3",
  tt="ChatGPT ou Claude : lequel pour ta petite entreprise ?",
  sur="ChatGPT ou Claude", titre="<span class=\"c\">ChatGPT ou Claude :</span> lequel pour ta petite entreprise ?", titre_px=104,
  hook2="Fais le test avec un vrai mail.",
@@ -38,7 +38,7 @@ dict(date="2026-12-29", nom="serie-chatgpt-ou-claude", son="dance-jonasblakewood
  bouton="Valider les 2 réponses", ok="2 réponses validées",
  desc="ChatGPT ou Claude : lequel pour ta petite entreprise ? 🤔\nDonne-leur la même demande, sans le nom du client, et compare les réponses. Garde celui que tu corriges le moins.\nLa limite : dans les deux cas, tu copies-colles encore. Un outil sur mesure prépare tes réponses dans ta façon de travailler. Toi, tu valides.",
  tags="#chatgpt #claude #entrepreneur #intelligenceartificielle #seeclick", outil="Série : ChatGPT ou Claude"),
-dict(date="2026-12-30", nom="serie-entrepreneuse-devis", son="dance-jonasblakewood-dance-pop-dance-pop-music-long.mp3",
+dict(date="2026-12-30", nom="serie-entrepreneuse-devis", son="dance-the_mountain-trap-dance-2-long.mp3",
  tt="Entrepreneuse, encore tes devis à 21 h ?",
  sur="Entrepreneuse · Devis", titre="Entrepreneuse, encore tes devis <span class=\"c\">à 21 h ?</span>", titre_px=108,
  hook2="Dicte tes notes après le rendez-vous.",
@@ -54,7 +54,7 @@ dict(date="2026-12-30", nom="serie-entrepreneuse-devis", son="dance-jonasblakewo
  bouton="Relire et valider", ok="Devis validé",
  desc="Entrepreneuse, encore tes devis à 21 h ? 🌙\nDicte tes notes juste après le rendez-vous : ton IA te dit ce qu'il manque. Le prix, c'est toi qui le mets.\nLa limite : tu recopies encore tout, ligne par ligne. Un outil sur mesure prépare le devis avec tes tarifs. Toi, tu relis et tu valides.",
  tags="#entrepreneuse #devis #chatgpt #intelligenceartificielle #seeclick", outil="Série : entrepreneuse, devis à 21 h"),
-dict(date="2026-12-31", nom="serie-idees-entrepreneur", son="dance-jonasblakewood-dance-pop-dance-pop-music-long.mp3",
+dict(date="2026-12-31", nom="serie-idees-entrepreneur", son="dance-jonasblakewood-dance-pop-dance-pop-music-1-long.mp3",
  tt="Idées d'entrepreneur : 3 tâches à confier à l'IA",
  sur="Idées d'entrepreneur", titre="Idées d'entrepreneur : <span class=\"c\">3 tâches</span> à confier à l'IA", titre_px=108,
  hook2="Celles qui reviennent tout le temps.",

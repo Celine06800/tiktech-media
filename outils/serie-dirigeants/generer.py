@@ -117,6 +117,6 @@ for v in VIDEOS:
     (R / "sources" / f"{nom}.html").write_text(page(v))
     texte = f'{v["desc"]}\n{FIN_DESC}\n\n{v["tags"]}'
     (R / "descriptions" / f'{v["date"]}-serie.md').write_text(texte + "\n")
-    plan.append(dict(date=v["date"], heure="18:30", nom=nom, media=f"{nom}-v2.mp4", duree=DUREE, son=v["son"], titre=v["tt"], texte=texte, metier="Dirigeants", outil=v["outil"]))
+    plan.append(dict(date=v["date"], heure="18:30", nom=nom, media=f'{nom}-{"v2" if v["date"] == "2026-12-28" else "v3"}.mp4', duree=DUREE, son=v["son"], titre=v["tt"], texte=texte, metier="Dirigeants", outil=v["outil"]))
 (R / "outils/serie-dirigeants/plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n")
 print(len(plan), "vidéos")
